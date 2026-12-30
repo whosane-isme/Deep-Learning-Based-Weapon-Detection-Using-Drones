@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DroneSafe Studio | مراقبة الأداء</title><link rel="stylesheet" href="/style.css">
+<header><div class="wrap bar"><strong dir="ltr"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.7"><path d="M7 7L29 29M7 29L29 7"/><circle cx="7" cy="7" r="5"/><circle cx="29" cy="7" r="5"/><circle cx="7" cy="29" r="5"/><circle cx="29" cy="29" r="5"/></svg> DroneSafe <span>Studio</span></strong><span id="connection">جاري الاتصال…</span></div></header>
+<main class="wrap">
+<div class="bar"><h1>أداء المحاكي</h1><span id="state"></span></div>
+<div id="metrics"></div>
+<div class="grid"><section><div class="bar"><h2>استهلاك الموارد</h2><small>آخر دقيقة</small></div>
+<div class="legend"><b>معالج الرسوميات</b><b>ذاكرة الجهاز</b></div>
+<canvas aria-label="نسب استخدام معالج الرسوميات وذاكرة الجهاز خلال آخر دقيقة"></canvas></section>
+<section><h2>تسجيل تجربة</h2>
+<form><label>اسم التجربة<input required maxlength="60" id="label" value="قياس أولي"></label>
+<div class="pair"><label>المصدر<select id="mode"><option value="host">الجهاز</option><option value="game">VODKA</option></select></label>
+<label>المدة<select id="duration"><option value="5">٥ ثوانٍ</option><option value="10">١٠ ثوانٍ</option><option value="20">٢٠ ثانية</option></select></label></div>
+<button id="record">بدء التسجيل</button><small id="notice" role="status"></small></form></section></div>
+<section><div class="bar"><h2>مقارنة التجارب</h2><button class="minor" id="export">تنزيل JSON ↓</button></div>
+<div id="comparison"></div><div class="scroll" id="runs"></div></section>
+<section><div class="bar"><h2>سجل تشغيل اللعبة</h2><small>الإطارات المستهدفة من إعدادات التشغيل</small></div><div class="scroll" id="logs"></div></section>
+<footer dir="ltr">DRONESAFE STUDIO  /  0.2  ·  LOCAL</footer></main>
+<script type="module" src="/ui.js"></script></html>

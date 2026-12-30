@@ -1,0 +1,8 @@
+node_modules/
+runs/
+.codex/config.toml
+.mcp.json
+.venv/
+models/
+__pycache__/
+.yolo-env/
