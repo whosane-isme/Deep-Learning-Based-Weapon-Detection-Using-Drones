@@ -1,0 +1,52 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>مراجعة تسجيلات البحث والإنقاذ</title>
+<style>
+body{font:17px/1.7 'Segoe UI',sans-serif;color:#f3f7fa;background:#0d1922;margin:4vh auto;padding:0 4%;max-width:960px}
+h1{font-size:26px;margin:8px 0}small,p{color:#bbced9}button,label{display:inline-block;cursor:pointer;background:#244253;color:white;padding:10px 17px;font:inherit;border:0;border-radius:10px;margin:4px}
+label,#save{background:#86e3c3;color:#112e30}button:disabled{opacity:.4;cursor:default}
+video{background:#060d12;width:100%;height:min(48vh,510px);border-radius:14px;margin:14px 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}#status{color:#86e3c3}#alert{color:#ffce91}
+</style>
+<header><h1>مراجعة تسجيلات البحث والإنقاذ</h1><small>جلسة محلية • بدون رفع ملفات</small></header>
+<p>اختر مقاطع بأسماء رمزية مثل C01.mp4. شاهد كل مقطع ثم سجّل إن ظهرت إشارة تستحق المراجعة. غياب الإشارة لا يعني خلوّ المنطقة.</p>
+<header><label>اختيار المقاطع<input hidden id="files" type="file" accept="video/*" multiple></label><output id="status">بانتظار المقاطع</output></header>
+<video controls id="player" playsinline></video>
+<div id="alert" role="alert"></div>
+<div id="buttons"><button data-v="yes">نعم</button><button data-v="no">لا</button><button data-v="unsure">غير متأكد</button><button data-v="unreadable">تعذّر العرض</button></div>
+<footer><small>نزّل القرارات قبل إغلاق الصفحة. تبقى المقاطع على جهازك.</small><button id="save" disabled>تنزيل القرارات CSV</button></footer>
+<script>
+const $=id=>document.getElementById(id),player=$('player');
+let queue=[],rows=[],url='',start=0,finished=false;
+function show(){
+  player.pause();player.removeAttribute('src');player.load();
+  if(url) URL.revokeObjectURL(url);
+  $('alert').textContent='';
+  document.querySelectorAll('[data-v]').forEach(b=>b.disabled=!queue.length);
+  $('status').textContent=queue.length?queue[0].id+' • تمت مراجعة '+rows.length+' من '+(queue.length+rows.length):rows.length?'اكتملت المراجعة، نزّل الملف':'بانتظار المقاطع';
+  if(queue.length){url=URL.createObjectURL(queue[0].f);player.src=url;start=Date.now()}
+}
+player.onerror=()=>{if(queue.length && player.hasAttribute('src'))$('alert').textContent='تعذّر تشغيل الفيديو. سجّل تعذّر العرض.'};
+$('files').onchange=e=>{
+ const list=Array.from(e.target.files,f=>({f,id:f.name.replace(/\.[^.]+$/,'')}));
+ if(!list.length)return;
+ if(list.some(x=>!/^C[0-9]+$/.test(x.id))||new Set(list.map(x=>x.id)).size!==list.length){
+   $('alert').textContent='استخدم أسماء مختلفة من حرف C وأرقام فقط مثل C01.mp4';e.target.value='';return
+ }
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ queue=list;e.target.disabled=true;show();
+};
+$('buttons').onclick=e=>{
+ const d=e.target.dataset.v;if(!d||!queue.length)return;
+ if(d!=='unreadable'&&!player.ended){$('alert').textContent='أكمل عرض المقطع قبل حفظ القرار.';return}
+ rows.push([queue.shift().id,d,Math.round((Date.now()-start)/1000)].join(','));$('save').disabled=false;show()
+};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.download='reviews.csv';
+ a.href=URL.createObjectURL(new Blob([['clip_id,decision,seconds',...rows].join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ finished=!queue.length;
+};
+window.onbeforeunload=e=>{if(rows.length&&!finished){e.preventDefault();e.returnValue=''}};
+show();
+</script></html>

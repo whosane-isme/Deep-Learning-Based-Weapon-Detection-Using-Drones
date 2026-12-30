@@ -1,0 +1,27 @@
+{
+  "clips": 6,
+  "counts": {
+    "yes": {
+      "yes": 1,
+      "no": 1,
+      "unsure": 1,
+      "unreadable": 0
+    },
+    "no": {
+      "yes": 1,
+      "no": 1,
+      "unsure": 0,
+      "unreadable": 1
+    }
+  },
+  "missed": 1,
+  "false_alerts": 1,
+  "confirmed_positive_fraction": 0.3333,
+  "confirmed_negative_fraction": 0.5,
+  "second_review": [
+    "C05"
+  ],
+  "unreadable": [
+    "C06"
+  ]
+}

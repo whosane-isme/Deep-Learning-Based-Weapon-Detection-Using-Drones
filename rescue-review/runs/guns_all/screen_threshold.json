@@ -1,0 +1,98 @@
+{
+  "guns11": {
+    "guns": {
+      "images": 296,
+      "tp": 173,
+      "fp": 33,
+      "fn": 144,
+      "empty": 0,
+      "alerts": 0,
+      "precision": 0.8398058252427184,
+      "recall": 0.5457413249211357
+    },
+    "guns_azhar": {
+      "images": 551,
+      "tp": 33,
+      "fp": 46,
+      "fn": 619,
+      "empty": 27,
+      "alerts": 3,
+      "precision": 0.4177215189873418,
+      "recall": 0.05061349693251534
+    },
+    "guns_extra": {
+      "images": 1134,
+      "tp": 11,
+      "fp": 97,
+      "fn": 1449,
+      "empty": 0,
+      "alerts": 0,
+      "precision": 0.10185185185185185,
+      "recall": 0.007534246575342466
+    }
+  },
+  "guns_azhar": {
+    "guns": {
+      "images": 296,
+      "tp": 160,
+      "fp": 31,
+      "fn": 157,
+      "empty": 0,
+      "alerts": 0,
+      "precision": 0.837696335078534,
+      "recall": 0.5047318611987381
+    },
+    "guns_azhar": {
+      "images": 551,
+      "tp": 409,
+      "fp": 60,
+      "fn": 243,
+      "empty": 27,
+      "alerts": 0,
+      "precision": 0.8720682302771855,
+      "recall": 0.6273006134969326
+    },
+    "guns_extra": {
+      "images": 1134,
+      "tp": 762,
+      "fp": 122,
+      "fn": 698,
+      "empty": 0,
+      "alerts": 0,
+      "precision": 0.8619909502262444,
+      "recall": 0.5219178082191781
+    }
+  },
+  "guns_all": {
+    "guns": {
+      "images": 296,
+      "tp": 167,
+      "fp": 30,
+      "fn": 150,
+      "empty": 0,
+      "alerts": 0,
+      "precision": 0.8477157360406091,
+      "recall": 0.526813880126183
+    },
+    "guns_azhar": {
+      "images": 551,
+      "tp": 460,
+      "fp": 67,
+      "fn": 192,
+      "empty": 27,
+      "alerts": 0,
+      "precision": 0.872865275142315,
+      "recall": 0.7055214723926381
+    },
+    "guns_extra": {
+      "images": 1134,
+      "tp": 969,
+      "fp": 111,
+      "fn": 491,
+      "empty": 0,
+      "alerts": 0,
+      "precision": 0.8972222222222223,
+      "recall": 0.6636986301369863
+    }
+  }
+}

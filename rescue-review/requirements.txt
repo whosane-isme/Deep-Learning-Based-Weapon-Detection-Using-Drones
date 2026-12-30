@@ -1,0 +1,4 @@
+ultralytics==8.4.261
+mss==10.2.0
+PyYAML>=6
+Pillow>=10

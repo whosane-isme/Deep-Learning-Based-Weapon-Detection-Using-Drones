@@ -1,4 +1,19 @@
 # Deep-Learning-Based-Weapon-Detection-Using-Drones
+## YOLO11 screen review
+
+[Arabic training guide](rescue-review/docs/GUNS_YOLO11_AR.md) · [Combined checkpoint](rescue-review/runs/guns_all/weights/best.pt) · [Test counts](rescue-review/runs/guns_all/screen_threshold.json) · [Training curves](rescue-review/runs/guns_all/results.svg)
+
+The Windows preview processes the primary display locally while the window is open. It uses the NVIDIA GPU and a single firearm class. Press Esc in the preview to stop. From the repository root with uv installed, run
+
+~~~powershell
+Set-Location rescue-review
+uv venv --python 3.10 .venv-train
+uv pip install --python .venv-train/Scripts/python.exe --torch-backend=auto torch torchvision -r requirements.txt
+./ScreenReviewAll.cmd
+~~~
+
+The three checkpoints include the Ultralytics AGPL-3.0 license notice. Raw datasets and screen captures are excluded. At confidence 0.35 and IoU 0.50, the combined model found 1,596 of 2,429 annotated objects across 1,981 held-out images, with 208 false positives. On the original subset it found 167 objects versus 173 for the original model. These measurements cover still images. They do not establish performance on a live desktop or aerial video.
+
 ## DroneSafe Studio 0.2
 
 [خارطة الطريق العربية وقرار بدء التدريب](ROADMAP.md)
@@ -68,4 +83,3 @@ The local CPU check reports counts only for the first 14 COCO categories, includ
 - [AI2-THOR](https://github.com/allenai/ai2thor) supports visual AI in interactive scenes. It is a reference for repeatable experiments in a separate simulator.
 
 For an offline traffic evaluation, use the same parked cars and scene across views. Record the camera position, orientation, field of view and resolution separately. Compare predicted vehicle counts against manually verified counts. Keep separate locations for testing. Game scripts determine staged actions. A still-image detector cannot establish why an actor moved.
-
